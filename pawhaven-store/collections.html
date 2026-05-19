@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop All - PawHaven</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    🐾 FREE SHIPPING on orders over $50 | Use code PAWLOVE for 15% off your first order
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">Paw<span>Haven</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="collections.html">Shop All</a>
+        <a href="collections.html?cat=beds">Beds & Comfort</a>
+        <a href="collections.html?cat=travel">Travel</a>
+        <a href="collections.html?cat=grooming">Grooming</a>
+      </nav>
+      <div class="nav-icons">
+        <a href="#">🔍</a>
+        <a href="#" id="cart-toggle">🛒<span class="cart-count" id="cart-count">0</span></a>
+      </div>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+    </div>
+  </header>
+
+
+  <!-- Collections Header -->
+  <section class="collections-header">
+    <div class="container">
+      <h1 id="collection-title">All Products</h1>
+      <p id="collection-desc">Everything your pet needs for a happy, comfortable life</p>
+    </div>
+  </section>
+
+  <!-- Filters & Products -->
+  <section class="section" style="padding-top: 20px;">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-tags">
+          <span class="filter-tag active" data-cat="all">All</span>
+          <span class="filter-tag" data-cat="beds">Beds & Comfort</span>
+          <span class="filter-tag" data-cat="travel">Travel</span>
+          <span class="filter-tag" data-cat="grooming">Grooming</span>
+          <span class="filter-tag" data-cat="toys">Toys</span>
+          <span class="filter-tag" data-cat="wellness">Wellness</span>
+        </div>
+        <select id="sort-select" onchange="sortProducts(this.value)">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Highest Rated</option>
+        </select>
+      </div>
+      <div class="product-grid" id="product-grid">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <div class="container">
+      <h2>Join the PawHaven Family</h2>
+      <p>Get 15% off your first order + exclusive deals for your fur-baby</p>
+      <form class="newsletter-form" onsubmit="return handleNewsletter(event)">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">Get 15% Off</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>PawHaven</h4>
+          <p>Premium comfort products for the pets who deserve the world.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="collections.html">All Products</a>
+          <a href="collections.html?cat=beds">Beds & Comfort</a>
+          <a href="collections.html?cat=travel">Travel Gear</a>
+          <a href="collections.html?cat=grooming">Grooming</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Shipping & Returns</a>
+          <a href="#">FAQs</a>
+          <a href="#">Contact Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Follow Us</h4>
+          <a href="#">📸 Instagram</a>
+          <a href="#">🎵 TikTok</a>
+          <a href="#">📘 Facebook</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 PawHaven. All rights reserved.</p>
+        <div class="payment-icons">💳 🏦 🍎 📱</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="cart-close" id="cart-close">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer" id="cart-footer" style="display:none;">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cart-total-price">$0.00</span>
+      </div>
+      <button class="checkout-btn" onclick="alert('Checkout coming soon!')">Checkout</button>
+    </div>
+  </div>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/collections.js"></script>
+</body>
+</html>
